@@ -9,7 +9,7 @@ function switchTab(tabName, evt) {
     document.getElementById(tabName).classList.add('active');
 }
 
-const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzBxh6Hbo-OXiNymFUZXBrEIcHCikDGXq26Zo57QMyDCosK-C1I4Pb6AQTmFCNTlWKFGw/exec';
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyAZtiQ2lUFzPYoRSF8CIzsAr2dEn8XABVRroiERBMAdu6jpyT1Wcf1YWMYnlkXDHjl/exec';
 
 async function handleSubmit(event) {
     event.preventDefault();
