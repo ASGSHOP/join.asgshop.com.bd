@@ -81,51 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         $$('main section[id]').forEach(s => spy.observe(s));
     }
 
-    /* ---------- Reveal on scroll + count-up ---------- */
-    const countUp = el => {
-        const target = parseFloat(el.dataset.count);
-        const decimals = parseInt(el.dataset.decimals || '0', 10);
-        const suffix = el.dataset.suffix || '';
-        const final = el.textContent;
-        const start = performance.now();
-        const duration = 1400;
-        const step = now => {
-            const t = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = t < 1 ? (target * eased).toFixed(decimals) + suffix : final;
-            if (t < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    };
-
-    const reveals = $$('.reveal');
-    if (!hasIO || reduceMotion) {
-        reveals.forEach(el => el.classList.add('in'));
-    } else {
-        const io = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('in');
-                const counter = entry.target.querySelector('[data-count]');
-                if (counter) countUp(counter);
-                obs.unobserve(entry.target);
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        reveals.forEach(el => io.observe(el));
-    }
-
-    /* ---------- Milestone filter ---------- */
-    const filters = $$('.filter');
-    const timelineItems = $$('.timeline > li');
-    filters.forEach(btn => btn.addEventListener('click', () => {
-        const year = btn.dataset.filter;
-        filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        timelineItems.forEach(li => {
-            const y = li.dataset.year;
-            li.hidden = !(year === 'all' || y === 'always' || y === year);
-        });
-    }));
-
     /* ---------- Role buttons pre-select the form ---------- */
     $$('[data-apply]').forEach(btn => btn.addEventListener('click', () => {
         const radio = $(`input[name="position"][value="${btn.dataset.apply}"]`);
