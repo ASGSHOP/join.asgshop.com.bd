@@ -564,3 +564,157 @@ textarea:focus {
     color: #6b7280;
     line-height: 1.6;
 }
+/* Achievements strip */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.stat {
+    padding: 18px 12px;
+    text-align: center;
+    border-right: 1px solid #e5e7eb;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2563eb;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+    line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right: none;
+    }
+
+    .stat:nth-child(-n+2) {
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+}
+
+/* Milestones timeline */
+.timeline {
+    list-style: none;
+    position: relative;
+    margin: 0 0 30px;
+    padding-left: 28px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: #dbeafe;
+}
+
+.timeline li {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #3b82f6;
+}
+
+.timeline li.award::before {
+    background: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.timeline li.next::before {
+    background: #3b82f6;
+}
+
+.timeline-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.timeline h5 {
+    font-size: 15px;
+    color: #1f2937;
+    margin: 2px 0 4px;
+}
+
+.timeline p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.timeline li.timeline-group {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7280;
+    letter-spacing: 0.05em;
+    margin: 28px 0 14px;
+}
+
+.timeline li.timeline-group::before {
+    display: none;
+}
+
+.work-item a {
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.clients {
+    margin-top: 8px;
+}
+
+.clients h4 {
+    font-size: 16px;
+    color: #1f2937;
+    margin-bottom: 12px;
+}
+
+.client-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.client-chip {
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 50px;
+}
